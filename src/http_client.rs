@@ -22,8 +22,13 @@ pub(crate) fn http_client_builder(request_timeout: Duration) -> ClientBuilder {
 /// `rustls-no-provider` feature requires. Without one, building a client panics.
 fn install_crypto_provider() {
     if CryptoProvider::get_default().is_none() {
+        #[expect(
+            deprecated,
+            reason = "ring lacks post-quantum key exchange, but aws-lc-rs has a slow C build"
+        )]
+        let provider = ring::default_provider();
         // This fails only if another thread installed a provider first.
-        drop(ring::default_provider().install_default());
+        drop(provider.install_default());
     }
 }
 
