@@ -1,5 +1,5 @@
 # Keep the Rust version equal to rust-toolchain.toml, or rustup downloads it during the build.
-FROM docker.io/library/rust:1.100.1-slim-trixie@sha256:996ea1f6b13cbc7c6af06cca5e109a178aadc9717bfcd58ca64240f9bbc15e7c AS build
+FROM docker.io/library/rust:1.100.1-slim-trixie@sha256:bdf548b9314415469f081d13981d641e7720fb716ca288af2006993cdf8fd819 AS build
 WORKDIR /app
 COPY . .
 RUN cargo build --release --locked
