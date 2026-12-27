@@ -17,7 +17,7 @@ Install Rust through Rustup. It installs the version pinned in `rust-toolchain.t
 
 Install [Lefthook](https://lefthook.dev/install/) 1.13.6 or newer, then run `lefthook install` once per checkout.
 The pre-commit hook checks staged whitespace and Rust formatting. When Rust, Cargo, or toolchain files change, the pre-push hook runs Clippy and the tests.
-Install cargo-deny 0.20.2 for the pre-push hook. It runs `cargo deny --locked check` when `Cargo.toml`, `Cargo.lock`, or `deny.toml` changes.
+Install cargo-deny 0.22.3 for the pre-push hook. It runs `cargo deny --locked check` when `Cargo.toml`, `Cargo.lock`, or `deny.toml` changes.
 The pre-push hook compares `HEAD` with the branch's upstream. Keep the upstream set to the branch that you push.
 
 ## Verify your change

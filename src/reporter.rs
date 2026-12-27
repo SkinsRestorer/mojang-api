@@ -273,11 +273,15 @@ fn mojang_error_rate(snapshot: MetricsSnapshot) -> Option<f64> {
     let lookups = snapshot
         .mojang_requests
         .saturating_add(snapshot.mojang_cooldown_rejections);
+    if lookups == 0 {
+        return None;
+    }
+
     let failures = snapshot
         .mojang_errors
         .saturating_add(snapshot.mojang_cooldown_rejections)
         .min(lookups);
-    (lookups > 0).then(|| failures as f64 / lookups as f64)
+    Some(failures as f64 / lookups as f64)
 }
 
 const fn error_rate_color(error_rate: Option<f64>) -> u32 {
